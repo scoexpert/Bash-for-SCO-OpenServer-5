@@ -18,7 +18,7 @@ own checksums and remove it cleanly.
 
 ```sh
 cd /usr/local
-/usr/local/bin/curl -LO https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.0/bash-5.2-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.1/bash-5.2-sco.tar.gz
 gunzip -c bash-5.2-sco.tar.gz | tar xf -
 /usr/local/bash-5.2/bin/bash --version
 ```
@@ -35,7 +35,7 @@ GNU bash, version 5.2.0(1)-release (i686-pc-sco3.2v5.0.7)
 than by unpacking a tarball. As root:
 
 ```sh
-/usr/local/bin/curl -LO https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.0/bash-5.2-vols.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.1/bash-5.2-vols.tar.gz
 gzip -dc bash-5.2-vols.tar.gz | tar xvf -
 /etc/custom -i -z `pwd`/bash-5.2-vols -p Tachytelic:BASH
 ```
