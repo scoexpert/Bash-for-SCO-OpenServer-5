@@ -18,7 +18,7 @@ own checksums and remove it cleanly.
 
 ```sh
 cd /usr/local
-/usr/local/bin/curl -LO https://github.com/tachytelic/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.0/bash-5.2-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.0/bash-5.2-sco.tar.gz
 gunzip -c bash-5.2-sco.tar.gz | tar xf -
 /usr/local/bash-5.2/bin/bash --version
 ```
@@ -35,7 +35,7 @@ GNU bash, version 5.2.0(1)-release (i686-pc-sco3.2v5.0.7)
 than by unpacking a tarball. As root:
 
 ```sh
-/usr/local/bin/curl -LO https://github.com/tachytelic/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.0/bash-5.2-vols.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/download/v2.0.0/bash-5.2-vols.tar.gz
 gzip -dc bash-5.2-vols.tar.gz | tar xvf -
 /etc/custom -i -z `pwd`/bash-5.2-vols -p Tachytelic:BASH
 ```
@@ -74,7 +74,7 @@ Three things worth knowing:
   `/usr/bin/curl` cannot verify a current GitHub certificate and exits 60,
   and it usually wins a bare `curl` because `/usr/local/bin` is last on the
   stock `PATH` when it is on it at all. If you have no modern curl yet,
-  [curl 7.88.1](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+  [curl 7.88.1](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
   is the one file you need to `scp` across; everything after it fetches over
   HTTPS.
 - **Unpack the tarball in `/usr/local`.** The prefix is compiled in, so the
@@ -167,7 +167,7 @@ and an inverted test in bash's `m4/strtoimax.m4`. The full account is in
 ## Relationship to the 3.2.57 port
 
 This supersedes it for anything new.
-[v1.0.0](https://github.com/tachytelic/Bash-5.2-for-SCO-OpenServer-5/releases/tag/v1.0.0)
+[v1.0.0](https://github.com/scoexpert/Bash-5.2-for-SCO-OpenServer-5/releases/tag/v1.0.0)
 of this repository is still there and is still the easier build on a box
 with only GCC 2.95.3. Its patch bundle and pre-generated parser remain in
 `patches/`.
@@ -199,9 +199,9 @@ GPLv3+. The build script and test script are MIT, see [LICENSE](LICENSE).
 
 ## See also
 
-- [curl-7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+- [curl-7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
   the natural first install on a fresh SCO box.
-- [GNU tar 1.34 for SCO](https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5)
+- [GNU tar 1.34 for SCO](https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5)
   for `gtar xzf` in one step.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
   the hub.
