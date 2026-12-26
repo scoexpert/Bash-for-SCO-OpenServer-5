@@ -1,6 +1,6 @@
 #!/bin/sh
 # Verify a bash 5.2 build on SCO OpenServer 5.0.7.
-# usage: sh test-bash52.sh /path/to/bash
+# usage: sh test-bash.sh /path/to/bash
 # Prints one PASS/FAIL line per check and a count at the end.
 B="$1"
 [ -x "$B" ] || { echo "not executable: $B"; exit 1; }

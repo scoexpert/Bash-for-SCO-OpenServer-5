@@ -1,0 +1,19 @@
+Source of Bash 5.3.20 for SCO OpenServer 5 (Scoexpert:BASH)
+===========================================================
+bash-5.3.tar.gz          https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz
+patches/                 https://ftp.gnu.org/gnu/bash/bash-5.3-patches/  (001 to 020)
+sco/                     our two changes, and the answers for configure
+
+The patch adds <signal.h> to two files that need it, and teaches Bash how SCO's
+C library keeps unread and unwritten data, so that it can be thrown away safely.
+
+How it was built: cross-compiled on Linux with GCC 13 for i686 SCO OpenServer 5.
+1. Unpack the source. Apply the official patches in order with patch -p0, then
+   sco/bash-5.3-sco.patch with patch -p1.
+2. CONFIG_SITE=<path>/sco/configure.answers ./configure --host=i686-pc-sco3.2v5
+     --prefix=/usr/local --disable-nls --without-bash-malloc LIBS=-lsocket
+3. Take "-b elf" out of the makefiles. configure adds it for GCC 2.95, and
+   later compilers reject it.
+4. make LIBS_FOR_BUILD= , then strip --strip-debug bash.
+
+Bash is under the GNU GPL version 3; our changes are too.

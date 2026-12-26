@@ -1,0 +1,40 @@
+diff -ur a/include/posixselect.h b/include/posixselect.h
+--- a/include/posixselect.h	2026-12-26 10:31:12.149066768 +0000
++++ b/include/posixselect.h	2026-12-26 10:31:12.223066033 +0000
+@@ -32,6 +32,7 @@
+ #endif /* HAVE_SELECT */
+ #if defined (HAVE_SYS_SELECT_H)
+ #  include <sys/select.h>
++#  include <signal.h>
+ #endif
+ 
+ #ifndef USEC_PER_SEC
+diff -ur a/lib/readline/posixselect.h b/lib/readline/posixselect.h
+--- a/lib/readline/posixselect.h	2026-12-26 10:31:12.182066440 +0000
++++ b/lib/readline/posixselect.h	2026-12-26 10:31:12.255065715 +0000
+@@ -32,6 +32,7 @@
+ #endif /* HAVE_SELECT */
+ #if defined (HAVE_SYS_SELECT_H)
+ #  include <sys/select.h>
++#  include <signal.h>
+ #endif
+ 
+ #ifndef USEC_PER_SEC
+diff -ur a/lib/sh/fpurge.c b/lib/sh/fpurge.c
+--- a/lib/sh/fpurge.c	2026-12-26 10:31:12.184066421 +0000
++++ b/lib/sh/fpurge.c	2026-12-26 10:31:12.258065685 +0000
+@@ -185,6 +185,14 @@
+   fp->_wcount = 0;
+   fp->_ungetc_count = 0;
+   return 0;
++# elif defined _M_UNIX || defined M_UNIX || defined _SCO_DS || defined __SCO_VERSION__   /* SCO OpenServer 5 */
++  /* <stdio.h> says of __base "the buffer (not really)": resetting the pointer to it corrupts the stream.
++     bash purges output streams only after flushing them, so write out anything pending.  For input, a
++     zero count makes the next getc refill from the descriptor.  */
++  if (fp->__flag & _IOWRT)
++    return fflush (fp);
++  fp->__cnt = 0;
++  return 0;
+ # elif defined _IOERR || defined __TANDEM    /* AIX, HP-UX, IRIX, OSF/1, Solaris, OpenServer, mingw */
+   fp->_ptr = fp->_base;
+   if (fp->_ptr != NULL)
